@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | MauFit Gym</title>
+    
+    <meta name="description" content="Take a look inside MauFit Gym. View our modern equipment, intense workout sessions, expert trainers, and amazing member transformations.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0a0a0a',
+                        secondary: '#ef4444',
+                        accent: '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { background-color: #0a0a0a; color: #ffffff; }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: #ef4444; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .hero-mini {
+            background: linear-gradient(rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.9)), url('https://images.unsplash.com/photo-1571019615024-e1d51a9657ca?q=80&w=1470&auto=format&fit=crop');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        .floating-action { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        .nav-scrolled { background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+        /* Lightbox styles */
+        #lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+        #lightbox img {
+            max-height: 90%;
+            max-width: 90%;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-secondary selection:text-white">
+
+    <!-- Sticky Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 nav-scrolled">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="font-heading text-3xl font-bold tracking-wider text-white">
+                    MAU<span class="text-secondary">FIT</span>
+                </a>
+                
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-sm font-semibold hover:text-secondary transition-colors uppercase tracking-wider">Home</a>
+                    <a href="about.html" class="text-sm font-semibold hover:text-secondary transition-colors uppercase tracking-wider">About</a>
+                    <a href="plans.html" class="text-sm font-semibold hover:text-secondary transition-colors uppercase tracking-wider">Plans</a>
+                    <a href="gallery.html" class="text-sm font-semibold text-secondary transition-colors uppercase tracking-wider">Gallery</a>
+                    <a href="contact.html" class="px-6 py-2 bg-secondary text-white font-bold rounded hover:bg-red-600 transition-all uppercase tracking-wider">Join Now</a>
+                </div>
+
+                <button class="md:hidden text-white focus:outline-none" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 flex flex-col space-y-4">
+                <a href="index.html" class="text-sm font-semibold hover:text-secondary transition-colors uppercase tracking-wider">Home</a>
+                <a href="about.html" class="text-sm font-semibold hover:text-secondary transition-colors uppercase tracking-wider">About</a>
+                <a href="plans.html" class="text-sm font-semibold hover:text-secondary transition-colors uppercase tracking-wider">Plans</a>
+                <a href="gallery.html" class="text-sm font-semibold text-secondary transition-colors uppercase tracking-wider">Gallery</a>
+                <a href="contact.html" class="text-sm font-semibold text-secondary transition-colors uppercase tracking-wider">Join Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-20 hero-mini border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+            <h1 class="font-heading text-6xl font-bold mb-4 uppercase">Our <span class="text-secondary">Gallery</span></h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto">Take a visual tour inside our facility and see the community in action.</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="overflow-hidden rounded-xl group relative cursor-pointer shadow-xl" onclick="openLightbox('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop')" data-aos="fade-up" data-aos-delay="0">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-700" alt="Gym Interior">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+                        <i class="fas fa-search-plus text-3xl text-secondary mb-2"></i>
+                        <h4 class="font-bold text-white text-xl">Main Floor</h4>
+                    </div>
+                </div>
+                
+                <div class="overflow-hidden rounded-xl group relative cursor-pointer shadow-xl" onclick="openLightbox('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=1470&auto=format&fit=crop')" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=800&auto=format&fit=crop" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-700" alt="Machines">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+                        <i class="fas fa-search-plus text-3xl text-secondary mb-2"></i>
+                        <h4 class="font-bold text-white text-xl">Modern Equipment</h4>
+                    </div>
+                </div>
+
+                <div class="overflow-hidden rounded-xl group relative cursor-pointer shadow-xl" onclick="openLightbox('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1470&auto=format&fit=crop')" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=800&auto=format&fit=crop" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-700" alt="Trainers helping members">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+                        <i class="fas fa-search-plus text-3xl text-secondary mb-2"></i>
+                        <h4 class="font-bold text-white text-xl">Personal Training</h4>
+                    </div>
+                </div>
+
+                <div class="overflow-hidden rounded-xl group relative cursor-pointer shadow-xl lg:col-span-2" onclick="openLightbox('https://images.unsplash.com/photo-1526506114811-375971434c44?q=80&w=1470&auto=format&fit=crop')" data-aos="fade-up" data-aos-delay="0">
+                    <img src="https://images.unsplash.com/photo-1526506114811-375971434c44?q=80&w=1200&auto=format&fit=crop" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-700 focus:object-top" alt="Intense Workouts">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+                        <i class="fas fa-fire text-3xl text-secondary mb-2"></i>
+                        <h4 class="font-bold text-white text-xl uppercase tracking-wider">Intense Workouts</h4>
+                    </div>
+                </div>
+
+                <div class="overflow-hidden rounded-xl group relative cursor-pointer shadow-xl" onclick="openLightbox('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1470&auto=format&fit=crop')" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=800&auto=format&fit=crop" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-700" alt="Cardio Section">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+                        <i class="fas fa-search-plus text-3xl text-secondary mb-2"></i>
+                        <h4 class="font-bold text-white text-xl">Cardio Zone</h4>
+                    </div>
+                </div>
+                
+                <div class="overflow-hidden rounded-xl group relative cursor-pointer shadow-xl" onclick="openLightbox('https://images.unsplash.com/photo-1593079831268-3381b0c13c6b?q=80&w=1469&auto=format&fit=crop')" data-aos="fade-up" data-aos-delay="0">
+                    <img src="https://images.unsplash.com/photo-1593079831268-3381b0c13c6b?q=80&w=800&auto=format&fit=crop" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-700" alt="Free Weights">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+                        <i class="fas fa-search-plus text-3xl text-secondary mb-2"></i>
+                        <h4 class="font-bold text-white text-xl">Free Weights</h4>
+                    </div>
+                </div>
+
+                <div class="overflow-hidden rounded-xl group relative cursor-pointer shadow-xl lg:col-span-2" onclick="openLightbox('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470&auto=format&fit=crop')" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-700" alt="Community">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+                        <i class="fas fa-users text-3xl text-secondary mb-2"></i>
+                        <h4 class="font-bold text-white text-xl uppercase tracking-wider">Our Community</h4>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center" data-aos="fade-up">
+                <a href="contact.html" class="inline-block px-8 py-4 bg-secondary text-white font-bold rounded uppercase tracking-widest hover:bg-red-600 transition-colors shadow-lg shadow-red-500/30">
+                    Experience It Yourself - Join Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Element -->
+    <div id="lightbox" class="flex items-center justify-center flex-col" onclick="closeLightbox()">
+        <span class="absolute top-8 right-8 text-4xl text-white cursor-pointer hover:text-secondary transition-colors">&times;</span>
+        <img id="lightbox-img" src="" alt="Zoomed view" class="rounded-lg shadow-2xl shadow-black/50 border-4 border-white/10">
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <a href="index.html" class="font-heading text-3xl font-bold tracking-wider text-white block mb-6">
+                MAU<span class="text-secondary">FIT</span>
+            </a>
+            <p class="text-sm">&copy; 2026 MauFit Gym. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col space-y-4">
+        <a href="https://wa.me/919999999999" target="_blank" class="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-3xl shadow-lg shadow-green-500/30 hover:scale-110 transition-transform floating-action">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="tel:+919999999999" class="w-14 h-14 bg-secondary rounded-full flex items-center justify-center text-white text-2xl shadow-lg shadow-secondary/30 hover:scale-110 transition-transform">
+            <i class="fas fa-phone"></i>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 50 });
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+        
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            
+            // Subtle pop animation
+            lightboxImg.animate([
+                { transform: 'scale(0.95)', opacity: 0 },
+                { transform: 'scale(1)', opacity: 1 }
+            ], { duration: 300, easing: 'ease-out' });
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+</html>
